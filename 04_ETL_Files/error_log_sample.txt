@@ -1,0 +1,66 @@
+ETL run 2 (incremental) at 2026-12-08 17:09:40
+source | key | rule | severity | detail
+------------------------------------------------------------------------------------------
+room_bookings | 9597 | exact_duplicate_booking_id | REJECTED | 
+room_bookings | 7440 | exact_duplicate_booking_id | REJECTED | 
+room_bookings | 9610 | exact_duplicate_booking_id | REJECTED | 
+room_bookings | 6197 | exact_duplicate_booking_id | REJECTED | 
+room_bookings | 10801 | exact_duplicate_booking_id | REJECTED | 
+digital_usage | 199 | exact_duplicate_row | REJECTED | 
+digital_usage | 557 | exact_duplicate_row | REJECTED | 
+digital_usage | 777 | exact_duplicate_row | REJECTED | 
+digital_usage | 915 | exact_duplicate_row | REJECTED | 
+digital_usage | 1403 | exact_duplicate_row | REJECTED | 
+book_transactions | 7974 | exact_duplicate_transaction_id | REJECTED | same TransactionID appeared more than once
+book_transactions | 1643 | exact_duplicate_transaction_id | REJECTED | same TransactionID appeared more than once
+book_transactions | 3489 | exact_duplicate_transaction_id | REJECTED | same TransactionID appeared more than once
+book_transactions | 8836 | exact_duplicate_transaction_id | REJECTED | same TransactionID appeared more than once
+book_transactions | 5240 | exact_duplicate_transaction_id | REJECTED | same TransactionID appeared more than once
+digital_usage | 600 | invalid_download_count | REJECTED | negative or non-numeric
+digital_usage | 844 | invalid_download_count | REJECTED | negative or non-numeric
+digital_usage | 2619 | invalid_download_count | REJECTED | negative or non-numeric
+digital_usage | 3317 | invalid_download_count | REJECTED | negative or non-numeric
+digital_usage | 4645 | invalid_download_count | REJECTED | negative or non-numeric
+room_bookings | 6592 | invalid_duration_hours | REJECTED | non-numeric, <=0 or > 8h
+room_bookings | 9123 | invalid_duration_hours | REJECTED | non-numeric, <=0 or > 8h
+room_bookings | 8250 | invalid_duration_hours | REJECTED | non-numeric, <=0 or > 8h
+room_bookings | 8836 | invalid_duration_hours | REJECTED | non-numeric, <=0 or > 8h
+room_bookings | 7999 | invalid_duration_hours | REJECTED | non-numeric, <=0 or > 8h
+book_transactions | 1995 | logical_duplicate | REJECTED | same student, book and checkout date as an earlier transaction
+book_transactions | 2053 | logical_duplicate | REJECTED | same student, book and checkout date as an earlier transaction
+book_transactions | 3319 | logical_duplicate | REJECTED | same student, book and checkout date as an earlier transaction
+book_transactions | 3385 | logical_duplicate | REJECTED | same student, book and checkout date as an earlier transaction
+book_transactions | 5019 | logical_duplicate | REJECTED | same student, book and checkout date as an earlier transaction
+book_transactions | 1011 | missing_department_filled_from_master | FIXED | 
+book_transactions | 1019 | missing_department_filled_from_master | FIXED | 
+book_transactions | 1044 | missing_department_filled_from_master | FIXED | 
+book_transactions | 1055 | missing_department_filled_from_master | FIXED | 
+book_transactions | 1065 | missing_department_filled_from_master | FIXED | 
+room_bookings | 12813 | near_duplicate_booking | REJECTED | same room, date, slot, student and duration as an earlier booking
+room_bookings | 12814 | near_duplicate_booking | REJECTED | same room, date, slot, student and duration as an earlier booking
+room_bookings | 12815 | near_duplicate_booking | REJECTED | same room, date, slot, student and duration as an earlier booking
+room_bookings | 12816 | near_duplicate_booking | REJECTED | same room, date, slot, student and duration as an earlier booking
+room_bookings | 12817 | near_duplicate_booking | REJECTED | same room, date, slot, student and duration as an earlier booking
+room_bookings | 6562 | possible_double_booking | FLAGGED | same room/date/slot booked more than once
+room_bookings | 6702 | possible_double_booking | FLAGGED | same room/date/slot booked more than once
+room_bookings | 8314 | possible_double_booking | FLAGGED | same room/date/slot booked more than once
+room_bookings | 12600 | possible_double_booking | FLAGGED | same room/date/slot booked more than once
+room_bookings | 12820 | possible_double_booking | FLAGGED | same room/date/slot booked more than once
+book_transactions | 1501 | return_before_checkout_or_implausible | FLAGGED | ReturnDate set to NULL (treated as not returned)
+book_transactions | 6470 | return_before_checkout_or_implausible | FLAGGED | ReturnDate set to NULL (treated as not returned)
+book_transactions | 3200 | return_before_checkout_or_implausible | FLAGGED | ReturnDate set to NULL (treated as not returned)
+book_transactions | 4827 | return_before_checkout_or_implausible | FLAGGED | ReturnDate set to NULL (treated as not returned)
+book_transactions | 9794 | return_before_checkout_or_implausible | FLAGGED | ReturnDate set to NULL (treated as not returned)
+
+Totals per rule
+           source                                  rule severity  rows
+book_transactions        exact_duplicate_transaction_id REJECTED    90
+book_transactions                     logical_duplicate REJECTED    66
+book_transactions missing_department_filled_from_master    FIXED   283
+book_transactions return_before_checkout_or_implausible  FLAGGED    32
+    digital_usage                   exact_duplicate_row REJECTED    30
+    digital_usage                invalid_download_count REJECTED     6
+    room_bookings            exact_duplicate_booking_id REJECTED    78
+    room_bookings                invalid_duration_hours REJECTED     8
+    room_bookings                near_duplicate_booking REJECTED    70
+    room_bookings               possible_double_booking  FLAGGED     8

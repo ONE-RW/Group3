@@ -1,0 +1,20 @@
+erDiagram
+    DIM_DATE ||--o{ FACT_BOOK_LOANS : checkout_date
+    DIM_DATE ||--o{ FACT_BOOK_LOANS : return_date
+    DIM_DATE ||--o{ FACT_DIGITAL_DOWNLOADS : activity_date
+    DIM_DATE ||--o{ FACT_ROOM_BOOKINGS : booking_date
+    DIM_DEPARTMENT ||--o{ DIM_DEPARTMENT_ALIAS : aliases
+    DIM_DEPARTMENT ||--o{ DIM_STUDENT : belongs_to
+    DIM_DEPARTMENT ||--o{ FACT_BOOK_LOANS : department
+    DIM_DEPARTMENT ||--o{ FACT_DIGITAL_DOWNLOADS : department
+    DIM_DEPARTMENT ||--o{ FACT_ROOM_BOOKINGS : department
+    DIM_STUDENT ||--o{ FACT_BOOK_LOANS : borrower
+    DIM_STUDENT ||--o{ FACT_ROOM_BOOKINGS : requester
+    DIM_RESOURCE ||--o{ FACT_BOOK_LOANS : loaned_item
+    DIM_RESOURCE ||--o{ FACT_DIGITAL_DOWNLOADS : downloaded_item
+    DIM_USER_TYPE ||--o{ FACT_DIGITAL_DOWNLOADS : user_category
+    DIM_ROOM ||--o{ FACT_ROOM_BOOKINGS : room
+    DIM_TIME_SLOT ||--o{ FACT_ROOM_BOOKINGS : time
+    FACT_BOOK_LOANS { bigint loan_key PK; int checkout_date_key FK; int return_date_key FK; int student_key FK; int department_key FK; int resource_key FK; int loan_duration_days }
+    FACT_DIGITAL_DOWNLOADS { bigint download_key PK; int date_key FK; int user_type_key FK; int department_key FK; int resource_key FK; int download_count; int duration_minutes }
+    FACT_ROOM_BOOKINGS { bigint booking_key PK; int date_key FK; int time_slot_key FK; int room_key FK; int student_key FK; int department_key FK; decimal duration_hours }

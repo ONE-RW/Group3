@@ -1,0 +1,13 @@
+flowchart LR
+    A[Book transactions CSV] --> S[Raw staging tables]
+    B[Digital usage XLSX] --> S
+    C[Room bookings CSV] --> S
+    D[Student master and book catalog] --> S
+    S --> E[Python extraction and validation]
+    E --> F[Clean and standardize]
+    F --> G[Load conformed dimensions]
+    G --> H[Load three fact tables]
+    F --> I[Error log and quality metrics]
+    H --> J[MySQL analytics warehouse]
+    J --> K[Business SQL reports]
+    J --> L[Streamlit dashboards]

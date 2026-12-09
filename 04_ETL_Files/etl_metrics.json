@@ -1,0 +1,116 @@
+{
+  "rows_extracted": {
+    "book_transactions": 9135,
+    "digital_usage": 5944,
+    "room_bookings": 7967
+  },
+  "before": {
+    "book_transactions": {
+      "rows": 9135,
+      "exact_duplicate_ids": 90,
+      "distinct_department_spellings": 24,
+      "null_return_date_pct": 14.9,
+      "null_department_pct": 3.1,
+      "non_iso_checkout_dates": 5207
+    },
+    "digital_usage": {
+      "rows": 5944,
+      "exact_duplicate_rows": 30,
+      "distinct_faculty_spellings": 24,
+      "distinct_resource_type_spellings": 10,
+      "null_duration_pct": 23.4,
+      "non_iso_dates": 4086,
+      "counts_with_commas": 10
+    },
+    "room_bookings": {
+      "rows": 7967,
+      "exact_duplicate_ids": 78,
+      "distinct_room_spellings": 30,
+      "distinct_timeslot_spellings": 11,
+      "null_student_pct": 7.9,
+      "non_iso_dates": 3953
+    }
+  },
+  "after": {
+    "fact_book_loans": 8979,
+    "fact_digital_downloads": 5908,
+    "fact_room_bookings": 7811,
+    "duplicate_transaction_ids": 0,
+    "duplicate_booking_ids": 0,
+    "distinct_departments_in_facts": 9,
+    "distinct_resource_types": 4,
+    "distinct_room_numbers": 10,
+    "null_return_date_pct": 15.2,
+    "unknown_department_rows": 630,
+    "walk_in_bookings": 630,
+    "orphan_fk_loans": 0
+  },
+  "rows_loaded": {
+    "fact_book_loans": 0,
+    "fact_digital_downloads": 0,
+    "fact_room_bookings": 0
+  },
+  "rejected_rows": 348,
+  "error_summary": [
+    {
+      "source": "book_transactions",
+      "rule": "exact_duplicate_transaction_id",
+      "severity": "REJECTED",
+      "rows": 90
+    },
+    {
+      "source": "book_transactions",
+      "rule": "logical_duplicate",
+      "severity": "REJECTED",
+      "rows": 66
+    },
+    {
+      "source": "book_transactions",
+      "rule": "missing_department_filled_from_master",
+      "severity": "FIXED",
+      "rows": 283
+    },
+    {
+      "source": "book_transactions",
+      "rule": "return_before_checkout_or_implausible",
+      "severity": "FLAGGED",
+      "rows": 32
+    },
+    {
+      "source": "digital_usage",
+      "rule": "exact_duplicate_row",
+      "severity": "REJECTED",
+      "rows": 30
+    },
+    {
+      "source": "digital_usage",
+      "rule": "invalid_download_count",
+      "severity": "REJECTED",
+      "rows": 6
+    },
+    {
+      "source": "room_bookings",
+      "rule": "exact_duplicate_booking_id",
+      "severity": "REJECTED",
+      "rows": 78
+    },
+    {
+      "source": "room_bookings",
+      "rule": "invalid_duration_hours",
+      "severity": "REJECTED",
+      "rows": 8
+    },
+    {
+      "source": "room_bookings",
+      "rule": "near_duplicate_booking",
+      "severity": "REJECTED",
+      "rows": 70
+    },
+    {
+      "source": "room_bookings",
+      "rule": "possible_double_booking",
+      "severity": "FLAGGED",
+      "rows": 8
+    }
+  ]
+}

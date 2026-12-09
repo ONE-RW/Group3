@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+**/__pycache__/
+.env.local
+.screenshot_browser_profile/
+.dashboard.*.log
+.verify.*.log
+07_Security_Documentation/backups/

@@ -1,0 +1,55 @@
+2026-12-08 18:11:24.347 Uvicorn server started on 127.0.0.1:8502
+2026-12-08 18:12:08.642 The provided ECharts spec sets a tooltip `valueFormatter` of ',d', which is not a number format, so Streamlit ignores it and uses the default tooltip formatting. Use a named format such as "dollar" or "compact", or a printf-style string such as "%.2f" (for example, "%.2f €" instead of "{value} €").
+Stack (most recent call last):
+  File "C:\Users\ONE\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 1012, in _bootstrap
+    self._bootstrap_inner()
+  File "C:\Users\ONE\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 1041, in _bootstrap_inner
+    self.run()
+  File "C:\Users\ONE\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 992, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\ONE\Documents\b-tech\ML\ml_plactice\Group00_LibraryDW\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\script_runner.py", line 445, in _run_script_thread
+    self._run_script(request.rerun_data)
+  File "C:\Users\ONE\Documents\b-tech\ML\ml_plactice\Group00_LibraryDW\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\script_runner.py", line 981, in _run_script
+    ) = exec_func_with_error_handling(code_to_exec, ctx)
+  File "C:\Users\ONE\Documents\b-tech\ML\ml_plactice\Group00_LibraryDW\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\exec_code.py", line 136, in exec_func_with_error_handling
+    result = func()
+  File "C:\Users\ONE\Documents\b-tech\ML\ml_plactice\Group00_LibraryDW\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\script_runner.py", line 953, in code_to_exec
+    exec(code, module.__dict__)  # noqa: S102
+  File "C:\Users\ONE\Documents\b-tech\ML\ml_plactice\Group00_LibraryDW\06_Dashboards\app.py", line 215, in <module>
+    st.echarts_chart(chart_option(trend, kind=kind, stack=chart_mode == "Area"),
+  File "C:\Users\ONE\Documents\b-tech\ML\ml_plactice\Group00_LibraryDW\.venv\Lib\site-packages\streamlit\runtime\metrics_util.py", line 815, in wrapped_func
+    result = non_optional_func(*args, **kwargs)
+  File "C:\Users\ONE\Documents\b-tech\ML\ml_plactice\Group00_LibraryDW\.venv\Lib\site-packages\streamlit\elements\echarts_chart.py", line 1680, in echarts_chart
+    normalized_option, arrow_datasets = _normalize_spec(spec)
+  File "C:\Users\ONE\Documents\b-tech\ML\ml_plactice\Group00_LibraryDW\.venv\Lib\site-packages\streamlit\elements\echarts_chart.py", line 849, in _normalize_spec
+    _warn_on_unsupported_value_formatters(option)
+  File "C:\Users\ONE\Documents\b-tech\ML\ml_plactice\Group00_LibraryDW\.venv\Lib\site-packages\streamlit\elements\echarts_chart.py", line 711, in _warn_on_unsupported_value_formatters
+    _LOGGER.warning("%s", message, stack_info=True)
+2026-12-08 18:12:08.656 The provided ECharts spec sets a tooltip `valueFormatter` of ',d', which is not a number format, so Streamlit ignores it and uses the default tooltip formatting. Use a named format such as "dollar" or "compact", or a printf-style string such as "%.2f" (for example, "%.2f €" instead of "{value} €").
+Stack (most recent call last):
+  File "C:\Users\ONE\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 1012, in _bootstrap
+    self._bootstrap_inner()
+  File "C:\Users\ONE\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 1041, in _bootstrap_inner
+    self.run()
+  File "C:\Users\ONE\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 992, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\ONE\Documents\b-tech\ML\ml_plactice\Group00_LibraryDW\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\script_runner.py", line 445, in _run_script_thread
+    self._run_script(request.rerun_data)
+  File "C:\Users\ONE\Documents\b-tech\ML\ml_plactice\Group00_LibraryDW\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\script_runner.py", line 981, in _run_script
+    ) = exec_func_with_error_handling(code_to_exec, ctx)
+  File "C:\Users\ONE\Documents\b-tech\ML\ml_plactice\Group00_LibraryDW\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\exec_code.py", line 136, in exec_func_with_error_handling
+    result = func()
+  File "C:\Users\ONE\Documents\b-tech\ML\ml_plactice\Group00_LibraryDW\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\script_runner.py", line 953, in code_to_exec
+    exec(code, module.__dict__)  # noqa: S102
+  File "C:\Users\ONE\Documents\b-tech\ML\ml_plactice\Group00_LibraryDW\06_Dashboards\app.py", line 222, in <module>
+    st.echarts_chart({"tooltip": {"trigger": "item", "valueFormatter": ",d"},
+  File "C:\Users\ONE\Documents\b-tech\ML\ml_plactice\Group00_LibraryDW\.venv\Lib\site-packages\streamlit\runtime\metrics_util.py", line 815, in wrapped_func
+    result = non_optional_func(*args, **kwargs)
+  File "C:\Users\ONE\Documents\b-tech\ML\ml_plactice\Group00_LibraryDW\.venv\Lib\site-packages\streamlit\elements\echarts_chart.py", line 1680, in echarts_chart
+    normalized_option, arrow_datasets = _normalize_spec(spec)
+  File "C:\Users\ONE\Documents\b-tech\ML\ml_plactice\Group00_LibraryDW\.venv\Lib\site-packages\streamlit\elements\echarts_chart.py", line 849, in _normalize_spec
+    _warn_on_unsupported_value_formatters(option)
+  File "C:\Users\ONE\Documents\b-tech\ML\ml_plactice\Group00_LibraryDW\.venv\Lib\site-packages\streamlit\elements\echarts_chart.py", line 711, in _warn_on_unsupported_value_formatters
+    _LOGGER.warning("%s", message, stack_info=True)
+C:\Users\ONE\Documents\b-tech\ML\ml_plactice\Group00_LibraryDW\06_Dashboards\app.py:152: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  copy["day_index"] = copy["full_date"].dt.dayofweek

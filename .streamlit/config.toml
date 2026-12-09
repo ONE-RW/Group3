@@ -1,0 +1,28 @@
+[theme]
+base = "light"
+baseFontSize = 14
+baseFontWeight = 400
+metricValueFontSize = "1.9rem"
+metricValueFontWeight = 650
+font = "sans-serif"
+headingFont = "sans-serif"
+codeFont = "monospace"
+baseRadius = "0.75rem"
+showWidgetBorder = true
+showSidebarBorder = true
+paddingTop = "1rem"
+paddingBottom = "2rem"
+
+[theme.light]
+primaryColor = "#4F46E5"
+backgroundColor = "#F8FAFC"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#172033"
+borderColor = "#E2E8F0"
+linkColor = "#4338CA"
+chartCategoricalColors = ["#4F46E5", "#0891B2", "#16A34A", "#EA580C", "#DB2777", "#7C3AED", "#CA8A04", "#475569"]
+chartSequentialColors = ["#EEF2FF", "#E0E7FF", "#C7D2FE", "#A5B4FC", "#818CF8", "#6366F1", "#4F46E5", "#4338CA", "#3730A3", "#312E81"]
+dataframeBorderColor = "#E2E8F0"
+dataframeHeaderBackgroundColor = "#F1F5F9"
+dataframeHeaderTextColor = "#334155"
+
