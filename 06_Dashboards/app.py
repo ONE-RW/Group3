@@ -7,10 +7,9 @@ import streamlit as st
 from sqlalchemy import create_engine, text
 
 
-@st.cache_resource
-def engine():
-    user = quote_plus(os.getenv("DB_USER", "library_dashboard"))
-    password = quote_plus(os.getenv("DB_PASS", ""))
+def make_user_engine(username, password):
+    user = quote_plus(username)
+    password = quote_plus(password)
     host = os.getenv("DB_HOST", "127.0.0.1")
     port = os.getenv("DB_PORT", "3306")
     database = os.getenv("DB_NAME", "library_dw")
@@ -20,52 +19,112 @@ def engine():
     )
 
 
+def active_engine():
+    return st.session_state["dashboard_db_engine"]
+
+
+def sign_in():
+    st.write("")
+    st.caption(":material/local_library:  UNIVERSITY LIBRARY  ·  ANALYTICS PORTAL")
+    welcome, login = st.columns([1.05, 1], gap="large", vertical_alignment="center")
+    with welcome:
+        st.title("Library insights, all in one place.", anchor=False)
+        st.write("Explore circulation, digital resources, and study spaces with clear, up-to-date reporting.")
+        st.write("")
+        st.markdown(":material/verified_user: **Private department access**")
+        st.caption("Your account determines which department data you can view.")
+        st.markdown(":material/monitoring: **One connected view of library activity**")
+        st.caption("Loans  ·  Digital downloads  ·  Room bookings")
+
+    with login, st.container(border=True):
+        st.subheader("Welcome back")
+        st.caption("Sign in with the account provided to you.")
+        with st.form("dashboard_login"):
+            username = st.text_input("Username", autocomplete="username", key="login_username")
+            password = st.text_input("Password", type="password", autocomplete="current-password", key="login_password")
+            submitted = st.form_submit_button("Sign in", type="primary", width="stretch")
+        if submitted:
+            candidate = None
+            try:
+                normalized_username = username.strip().lower()
+                candidate = make_user_engine(normalized_username, password)
+                with candidate.connect() as conn:
+                    row = conn.execute(text("""SELECT db_username,account_type,department_key,department_name
+                        FROM v_dashboard_identity""")).mappings().first()
+                if not row or row["db_username"] != normalized_username:
+                    raise ValueError("Dashboard access is not assigned to this account.")
+                if row["account_type"] not in ("admin", "department"):
+                    raise ValueError("This account has no dashboard role.")
+                if row["account_type"] == "department" and not row["department_name"]:
+                    raise ValueError("This account has no department assignment.")
+                st.session_state["dashboard_db_engine"] = candidate
+                st.session_state["dashboard_identity"] = dict(row)
+                st.rerun()
+            except Exception:
+                if candidate is not None:
+                    candidate.dispose()
+                st.error("Sign-in failed. Check your username and password, or ask the administrator to check your access.")
+        st.caption("Department views are restricted to your assigned department.")
+    st.stop()
+
+
 @st.cache_data(ttl=300, show_spinner="Loading library activityâ€¦")
-def load_activity():
-    sql = """SELECT department_key,department_name,full_date,loans,downloads,bookings
-        FROM v_analyst_daily_department_usage ORDER BY full_date"""
-    with engine().connect() as conn:
+def load_activity(username, is_admin):
+    source = "v_analyst_daily_department_usage" if is_admin else "v_department_daily_usage"
+    dept_key = "department_key" if is_admin else "NULL department_key"
+    sql = f"""SELECT {dept_key},department_name,full_date,loans,downloads,bookings
+        FROM {source} ORDER BY full_date"""
+    with active_engine().connect() as conn:
         return pd.read_sql(text(sql), conn)
 
 
 @st.cache_data(ttl=300, show_spinner="Loading room operationsâ€¦")
-def load_room_operations():
-    sql = """SELECT department_key,department_name,full_date,day_name,slot_label,
+def load_room_operations(username, is_admin):
+    source = "v_analyst_room_operations" if is_admin else "v_department_room_operations"
+    sql = f"""SELECT department_key,department_name,full_date,day_name,slot_label,
         room_number,capacity,has_projector,has_whiteboard,purpose,bookings,booked_hours
-        FROM v_analyst_room_operations ORDER BY full_date"""
-    with engine().connect() as conn:
+        FROM {source} ORDER BY full_date"""
+    with active_engine().connect() as conn:
         return pd.read_sql(text(sql), conn)
 
 
 @st.cache_data(ttl=300)
-def load_digital_resources():
-    sql = """SELECT department_key,department_name,yyyy_mm,resource_type,downloads
-        FROM v_analyst_digital_resource_usage"""
-    with engine().connect() as conn:
+def load_digital_resources(username, is_admin):
+    source = "v_analyst_digital_resource_usage" if is_admin else "v_department_digital_usage"
+    dept_key = "department_key" if is_admin else "NULL department_key"
+    sql = f"""SELECT {dept_key},department_name,yyyy_mm,resource_type,downloads
+        FROM {source}"""
+    with active_engine().connect() as conn:
         return pd.read_sql(text(sql), conn)
 
 
 @st.cache_data(ttl=300)
-def load_resource_activity():
-    sql = """SELECT department_key,department_name,full_date,resource_type,title,
-        book_category,loans,downloads FROM v_analyst_resource_activity_daily"""
-    with engine().connect() as conn:
+def load_resource_activity(username, is_admin):
+    source = "v_analyst_resource_activity_daily" if is_admin else "v_department_resource_activity_daily"
+    dept_key = "department_key" if is_admin else "NULL department_key"
+    sql = f"""SELECT {dept_key},department_name,full_date,resource_type,title,
+        book_category,loans,downloads FROM {source}"""
+    with active_engine().connect() as conn:
         return pd.read_sql(text(sql), conn)
 
 
 @st.cache_data(ttl=300)
-def load_loan_efficiency():
-    sql = """SELECT department_key,department_name,full_date,book_category,
-        duration_days_total,returned_loans FROM v_analyst_loan_efficiency_daily"""
-    with engine().connect() as conn:
+def load_loan_efficiency(username, is_admin):
+    source = "v_analyst_loan_efficiency_daily" if is_admin else "v_department_loan_efficiency_daily"
+    dept_key = "department_key" if is_admin else "NULL department_key"
+    sql = f"""SELECT {dept_key},department_name,full_date,book_category,
+        duration_days_total,returned_loans FROM {source}"""
+    with active_engine().connect() as conn:
         return pd.read_sql(text(sql), conn)
 
 
 @st.cache_data(ttl=300)
-def load_student_level():
-    sql = """SELECT department_key,department_name,full_date,student_group,
-        loans,downloads,bookings FROM v_analyst_student_level_daily"""
-    with engine().connect() as conn:
+def load_student_level(username, is_admin):
+    source = "v_analyst_student_level_daily" if is_admin else "v_department_student_level_daily"
+    dept_key = "department_key" if is_admin else "NULL department_key"
+    sql = f"""SELECT {dept_key},department_name,full_date,student_group,
+        loans,downloads,bookings FROM {source}"""
+    with active_engine().connect() as conn:
         return pd.read_sql(text(sql), conn)
 
 
@@ -134,7 +193,7 @@ def interval_labels(frame, granularity):
     return dates.dt.strftime("%Y")
 
 
-def prepare_filters(activity, rooms):
+def prepare_filters(activity, rooms, identity):
     activity = activity.copy()
     rooms = rooms.copy()
     activity["full_date"] = pd.to_datetime(activity["full_date"])
@@ -147,8 +206,12 @@ def prepare_filters(activity, rooms):
         year_choice = st.selectbox("Year", ["All years", *years], index=0)
         quarter_choice = st.selectbox("Quarter", ["All quarters", "Q1", "Q2", "Q3", "Q4"], index=0)
         granularity = st.selectbox("Time detail", ["Daily", "Weekly", "Monthly", "Quarterly", "Yearly"], index=2)
-        department_options = ["All departments", *sorted(activity.department_name.dropna().unique())]
-        department = st.selectbox("Department", department_options)
+        if identity["account_type"] == "admin":
+            department_options = ["All departments", *sorted(activity.department_name.dropna().unique())]
+            department = st.selectbox("Department", department_options)
+        else:
+            department = identity["department_name"]
+            st.caption(f"Department access: {department}")
         date_range = st.date_input("Date range", value=(first, last), min_value=first, max_value=last,
                                    key="date_range")
         st.divider()
@@ -207,21 +270,43 @@ def render_heatmap(rooms):
 
 
 st.set_page_config(page_title="University Library Analytics", page_icon="\U0001F4DA", layout="wide")
+identity = st.session_state.get("dashboard_identity")
+if identity is None or "dashboard_db_engine" not in st.session_state:
+    sign_in()
+
+identity = st.session_state["dashboard_identity"]
+username = identity["db_username"]
+is_admin = identity["account_type"] == "admin"
+with st.sidebar:
+    with st.container(border=True):
+        st.markdown(":material/account_circle: **YOUR ACCOUNT**")
+        st.markdown(f"**{username}**")
+        if is_admin:
+            st.info("Administrator · all departments", icon=":material/admin_panel_settings:")
+        else:
+            st.info(f"{identity['department_name']} department", icon=":material/domain:")
+        if st.button("Sign out", key="dashboard_sign_out", icon=":material/logout:", width="stretch"):
+            st.session_state["dashboard_db_engine"].dispose()
+            del st.session_state["dashboard_db_engine"]
+            del st.session_state["dashboard_identity"]
+            st.rerun()
+    st.divider()
+
 st.title("University Library Analytics", anchor=False)
 st.caption("Library use across physical circulation, digital resources, and study spaces")
 
 try:
-    raw_activity = load_activity()
-    raw_rooms = load_room_operations()
-    raw_digital = load_digital_resources()
-    raw_resources = load_resource_activity()
-    raw_efficiency = load_loan_efficiency()
-    raw_student_level = load_student_level()
+    raw_activity = load_activity(username, is_admin)
+    raw_rooms = load_room_operations(username, is_admin)
+    raw_digital = load_digital_resources(username, is_admin)
+    raw_resources = load_resource_activity(username, is_admin)
+    raw_efficiency = load_loan_efficiency(username, is_admin)
+    raw_student_level = load_student_level(username, is_admin)
     if raw_activity.empty:
         st.info("No warehouse activity is available. Load source data and refresh the dashboard.")
         st.stop()
 
-    data, room_data, granularity, year_choice, quarter_choice, department, start, end = prepare_filters(raw_activity, raw_rooms)
+    data, room_data, granularity, year_choice, quarter_choice, department, start, end = prepare_filters(raw_activity, raw_rooms, identity)
     resources = apply_dimensions(raw_resources, start, end, year_choice, quarter_choice, department)
     efficiency = apply_dimensions(raw_efficiency, start, end, year_choice, quarter_choice, department)
     student_level = apply_dimensions(raw_student_level, start, end, year_choice, quarter_choice, department)
@@ -441,6 +526,5 @@ try:
         """)
 
 except Exception as exc:
-    st.error("Could not read the warehouse. Confirm XAMPP MySQL and the read-only dashboard account are available.")
-    st.exception(exc)
+    st.error("Could not load the dashboard for this account. Confirm the XAMPP database is running and ask the administrator to check its department access.")
 

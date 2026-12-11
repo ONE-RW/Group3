@@ -6,7 +6,10 @@
 2. Open PowerShell in `Group00_LibraryDW` and run `powershell -ExecutionPolicy Bypass -File .\start_dashboard.ps1` if script execution is restricted.
 3. Open [http://localhost:8501](http://localhost:8501).
 4. Keep the terminal open while using the dashboard. Press Ctrl+C there to stop it.
-5. Refresh the dashboard after an ETL run. The dashboard uses a read-only local account configured in `.env.local`.
+5. Sign in with the username and initial password listed in the private `.dashboard_users.local` file. Share each department account only with its department. The app checks credentials with MariaDB.
+6. Refresh the dashboard after an ETL run.
+
+The `library_admin` account can view all departments. Each `dept_<department>` account is restricted to one department by MariaDB reporting views. The `Unknown` department bucket is visible only to the administrator.
 
 ## Filters
 
@@ -28,7 +31,8 @@ Loans are accepted physical checkout transactions. Downloads sum source download
 
 ## Troubleshooting
 
-- **Could not read the warehouse:** confirm XAMPP MySQL is running, the `library_dw` schema exists, and the `DB_*` settings in `.env.local` are correct.
+- **Sign-in failed:** check the username and password in `.dashboard_users.local`; ask the administrator to confirm the account is provisioned.
+- **Could not read the warehouse:** confirm XAMPP MySQL is running and the `library_dw` schema and reporting roles have been installed.
 - **No activity matches the filters:** widen the date range or choose another department, year, or quarter.
 - **Port 8501 is occupied:** close the existing dashboard process before restarting it.
 - **New warehouse data is missing:** rerun the ETL as appropriate, then refresh the page.

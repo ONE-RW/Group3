@@ -8,7 +8,7 @@ Local FA1 project for University Library Analytics. The warehouse uses XAMPP Mar
 2. Open PowerShell in this folder.
 3. Run `.\start_dashboard.ps1` and open [http://localhost:8501](http://localhost:8501).
 
-The project-local virtual environment is `.venv`. Run `.\setup_windows.ps1` if it needs to be recreated. The dashboard uses a local read-only `library_dashboard` account, configured in the ignored `.env.local` file. Never use root credentials for the dashboard or commit secrets.
+The project-local virtual environment is `.venv`. Run `.\setup_windows.ps1` if it needs to be recreated. The dashboard authenticates each MariaDB account directly. Initial admin and department credentials are in the ignored `.dashboard_users.local` file; keep it private and never commit it. The admin sees all departments; each department account is restricted by MariaDB views. Never use root credentials for dashboard access.
 
 ## Refresh the warehouse
 

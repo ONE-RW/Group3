@@ -7,18 +7,15 @@ if (-not (Test-Path -LiteralPath $Python)) {
 
 $env:DB_HOST = if ($env:DB_HOST) { $env:DB_HOST } else { '127.0.0.1' }
 $env:DB_PORT = if ($env:DB_PORT) { $env:DB_PORT } else { '3306' }
-$env:DB_USER = if ($env:DB_USER) { $env:DB_USER } else { 'library_dashboard' }
 $env:DB_NAME = if ($env:DB_NAME) { $env:DB_NAME } else { 'library_dw' }
 $LocalEnvFile = Join-Path $ProjectRoot '.env.local'
 if (Test-Path -LiteralPath $LocalEnvFile) {
     Get-Content -LiteralPath $LocalEnvFile | ForEach-Object {
-        if ($_ -match '^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)\s*$') {
+        if ($_ -match '^\s*(DB_HOST|DB_PORT|DB_NAME)\s*=\s*(.*)\s*$') {
             [Environment]::SetEnvironmentVariable($matches[1], $matches[2], 'Process')
         }
     }
 }
-if (-not $env:DB_PASS) { throw 'DB_PASS is not set. Provision the local read-only account and save DB_* values in .env.local.' }
-
 $DashboardPort = 8501
 $TcpClient = [System.Net.Sockets.TcpClient]::new()
 $PortInUse = $false

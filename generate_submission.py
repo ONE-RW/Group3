@@ -110,9 +110,9 @@ PAGES = [
 ('Illustrative findings', 'The generated sample ranks Computer Science highest at 16,444 combined uses; R101 has the most bookings at 1,306. These are results from synthetic inputs only.'),
 ('Operation', 'Start XAMPP MySQL and run `start_dashboard.ps1`; open http://localhost:8501.')]),
 ('Security and privacy', 'The folder contains reporting roles and privacy-preserving SQL views in `07_Security_Documentation/03_create_reporting_roles.sql`. A DBA must apply it and provision named accounts.', [
-('Roles', 'The script defines analyst and department-head roles. A local read-only library_dashboard account has been created, assigned the analyst role, and configured for the dashboard. Analysts receive aggregate reporting views and pseudonymous student references. Department-head views filter through an account-to-department mapping.'),
+('Roles', 'The script defines analyst and department-head roles and aggregate and department-scoped views. The dashboard authenticates with individual MariaDB accounts. A read-only library_admin account has all-department reporting access, while eight department accounts are restricted to their assigned department. Initial credentials are stored in the ignored .dashboard_users.local file. The dashboard admin is not a database DBA.'),
 ('Student data', 'The natural student ID remains in dim_student for ETL joins. It is not exposed by dashboard charts. Pseudonymous identifiers can still be re-identified when joined with external data.'),
-('Deployment', 'The Streamlit app now connects with the read-only analyst account configured in the ignored .env.local file. Use separate DBA, ETL, analyst, and department-head accounts. Do not share root credentials. Keep MariaDB local-only; remote access needs TLS and network restrictions. Use encrypted storage for backups.'),
+('Deployment', 'The Streamlit app authenticates dashboard users with individual read-only MariaDB accounts and applies department-scoped views. Keep credentials in the ignored .dashboard_users.local file. Use separate DBA and ETL accounts; do not share root credentials. Keep MariaDB local-only; remote access needs TLS and network restrictions. Use encrypted storage for backups.'),
 ('Audit boundary', 'ETL logs are not a database access audit trail. A MariaDB audit facility and TLS have not been configured or verified in this local demo.')]),
 ('Backup, recovery, scalability', 'The recovery plan documents logical backups and an isolated restore check. Store backups outside the live project and protect them according to institutional policy.', [
 ('Backup', 'Use a dedicated backup account and timestamped XAMPP mysqldump. Limit file permissions and keep dumps out of source control.'),
@@ -126,7 +126,7 @@ PAGES = [
 ('Compatibility', 'The local engine was observed as MariaDB 10.11. SQL scripts target MySQL 8+/MariaDB 10.5+. Confirm compatibility before moving to another machine.')]),
 ('Validation and acceptance', 'The full ETL completed locally and the analytics SQL package executed successfully against MariaDB 10.11. The dashboard should be reloaded after the latest code changes.', [
 ('Evidence', 'The database run log and metrics record the successful load and fact totals. The SQL package executed without a client error.'),
-('Demo checklist', 'Start XAMPP, check the latest ETL status, open the dashboard, change the month filter, inspect three views, run analytics, and verify a backup in an isolated restore environment.'),
+('Demo checklist', 'Start XAMPP, check the latest ETL status, sign in to the dashboard, demonstrate year and quarter filters, inspect the role-specific views, run analytics, and verify a backup in an isolated restore environment.'),
 ('Presentation', 'Capture genuine dashboard and SQL-client screenshots on the group machine. Do not use mockups as live screenshots.'),
 ('Pending team work', 'Insert actual member names/contributions and confirm that the instructor accepts the generated transaction CSV for the MySQL-source requirement.')]),
 ('Risks, remaining work, and operator runbook', 'A local demo is not a production deployment, and not every institutional control has been independently audited.', [
@@ -194,7 +194,7 @@ slide_data=[
 ('Sample findings','Generated data ranks Computer Science first at 16,444 combined uses; R101 has 1,306 bookings. Descriptive results do not prove causation.','1.5 min'),
 ('Privacy and access','Reporting roles, aggregate views, department mapping, and pseudonymous references are provided. Protect natural student IDs and use least privilege.','2 min'),
 ('Recovery and scale','Timestamped backups, isolated restore verification, retention, and future scheduling/monitoring options. A restore test still needs evidence.','1.5 min'),
-('Live demo and close','Open localhost:8501, demonstrate the month filter and three views, then show ETL logs. Finish with limitations and team decisions.','2 min'),
+('Live demo and close','Open localhost:8501, sign in with a department account to show its restricted view, then use the admin account to demonstrate all departments and the quarter filter. Finish with ETL logs, limitations, and team decisions.','2 min'),
 ]
 prs=Presentation(); prs.slide_width=Inches(13.333); prs.slide_height=Inches(7.5)
 navy=RGBColor(24,49,83); teal=RGBColor(19,124,139); ink=RGBColor(35,48,63)

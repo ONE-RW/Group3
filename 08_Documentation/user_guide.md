@@ -5,7 +5,8 @@
 1. Start MySQL in the XAMPP Control Panel.
 2. Open PowerShell in `Group00_LibraryDW` and run `.\start_dashboard.ps1`.
 3. Visit [http://localhost:8501](http://localhost:8501). Keep the PowerShell window open; Ctrl+C stops the app.
-4. Use the Month selector in the sidebar to filter the Executive, Departments, and Operations views.
+4. Sign in with the account assigned to you. Use the year, quarter, time detail, date range, and department filters shown for your role.
+5. Department accounts are limited to their assigned department. The dashboard administrator can view all departments.
 
 ## Read the measures
 

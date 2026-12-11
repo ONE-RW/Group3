@@ -12,7 +12,7 @@
 - [ ] Fill and approve `10_Team_Contribution_Report.pdf` with actual names, work, evidence.
 - [ ] Add genuine dashboard/database screenshots to the presentation.
 - [ ] Confirm the instructor accepts generated CSV transactions for the scenario’s MySQL lending source.
-- [ ] Apply reporting-role SQL, create users/mappings, and verify permissions before claiming deployment.
+- [x] Apply reporting-role SQL, create local admin and department users/mappings, and verify department isolation. Remote deployment still needs its own security review.
 - [ ] Perform and document a restore exercise before claiming tested recovery.
 - [ ] Confirm Group00 is the right group identifier.
 

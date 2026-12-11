@@ -2,6 +2,7 @@
 __pycache__/
 **/__pycache__/
 .env.local
+.dashboard_users.local
 .screenshot_browser_profile/
 .dashboard.*.log
 .verify.*.log

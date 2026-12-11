@@ -11,6 +11,22 @@ CREATE TABLE IF NOT EXISTS sec_department_access (
     FOREIGN KEY (department_key) REFERENCES dim_department(department_key)
 );
 
+-- Application identity map. Each MariaDB login is authenticated by MariaDB;
+-- this table only assigns its dashboard role and optional department.
+CREATE TABLE IF NOT EXISTS sec_dashboard_access (
+  db_username VARCHAR(80) NOT NULL PRIMARY KEY,
+  account_type ENUM('admin','department') NOT NULL,
+  department_key INT NULL,
+  CONSTRAINT fk_sec_dashboard_access_department
+    FOREIGN KEY (department_key) REFERENCES dim_department(department_key)
+);
+
+CREATE OR REPLACE SQL SECURITY DEFINER VIEW v_dashboard_identity AS
+SELECT a.db_username,a.account_type,a.department_key,dp.department_name
+FROM sec_dashboard_access a
+LEFT JOIN dim_department dp ON dp.department_key=a.department_key
+WHERE a.db_username=SUBSTRING_INDEX(USER(),'@',1);
+
 CREATE OR REPLACE SQL SECURITY DEFINER VIEW v_analyst_monthly_department_usage AS
 SELECT dp.department_key, dp.department_name, d.yyyy_mm,
        COALESCE(l.loans,0) loans, COALESCE(g.downloads,0) downloads,
@@ -167,7 +183,7 @@ JOIN sec_department_access a ON a.department_key=u.department_key
 WHERE a.db_username=SUBSTRING_INDEX(USER(),'@',1);
 
 CREATE OR REPLACE SQL SECURITY DEFINER VIEW v_department_room_operations AS
-SELECT o.full_date,o.yyyy_mm,o.day_name,o.slot_label,o.room_number,o.capacity,
+SELECT o.department_key,o.department_name,o.full_date,o.yyyy_mm,o.day_name,o.slot_label,o.room_number,o.capacity,
        o.has_projector,o.has_whiteboard,o.purpose,o.bookings,o.booked_hours
 FROM v_analyst_room_operations o
 JOIN sec_department_access a ON a.department_key=o.department_key
@@ -183,6 +199,7 @@ GRANT SELECT ON library_dw.v_analyst_loan_efficiency_daily TO library_analyst;
 GRANT SELECT ON library_dw.v_analyst_student_level_daily TO library_analyst;
 GRANT SELECT ON library_dw.v_analyst_room_operations TO library_analyst;
 GRANT SELECT ON library_dw.v_masked_students TO library_analyst;
+GRANT SELECT ON library_dw.v_dashboard_identity TO library_analyst;
 GRANT SELECT ON library_dw.v_department_monthly_usage TO library_department_head;
 GRANT SELECT ON library_dw.v_department_daily_usage TO library_department_head;
 GRANT SELECT ON library_dw.v_department_digital_usage TO library_department_head;
@@ -190,6 +207,7 @@ GRANT SELECT ON library_dw.v_department_resource_activity_daily TO library_depar
 GRANT SELECT ON library_dw.v_department_loan_efficiency_daily TO library_department_head;
 GRANT SELECT ON library_dw.v_department_student_level_daily TO library_department_head;
 GRANT SELECT ON library_dw.v_department_room_operations TO library_department_head;
+GRANT SELECT ON library_dw.v_dashboard_identity TO library_department_head;
 
 -- Example account provisioning (run manually and replace secure passwords):
 -- CREATE USER 'analyst1'@'localhost' IDENTIFIED BY '<strong-secret>';
